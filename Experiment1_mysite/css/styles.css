@@ -1,0 +1,328 @@
+/* ---------- Variables & reset ---------- */
+:root {
+  --cream: #faf6ef;
+  --coffee: #4b3621;
+  --coffee-light: rgb(109, 78, 52);
+  --accent: hsl(28, 65%, 55%);
+  --text: #2b2117;
+  --radius: 0.5rem;
+}
+
+* {
+  box-sizing: border-box; /* every element now sizes border+padding inward */
+}
+
+body {
+  margin: 0;
+  font-family: "Georgia", "Noto Serif", serif;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- Header / nav (flexbox) ---------- */
+.site-header {
+  background: var(--coffee);
+  color: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+.brand-logo {
+  width: 2rem;
+  height: 2rem;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--cream);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.25s ease, color 0.25s ease; /* smooth hover */
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.hero-img {
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  animation: fade-in 1s ease-in;
+}
+
+.hero-text h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--coffee-light);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--coffee);
+  border: 1px solid var(--coffee);
+}
+
+.btn-small {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- About ---------- */
+.about {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* ---------- Featured books (grid) ---------- */
+.featured {
+  max-width: 1100px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+}
+
+.book-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.book-card {
+  background: #fff;
+  border: 1px solid #e4dccc;
+  border-radius: var(--radius);
+  padding: 1rem;
+  overflow: hidden; /* clips the rounded cover image */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.book-card img {
+  border-radius: var(--radius);
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- Wishlist (JS demo) ---------- */
+.wishlist {
+  max-width: 700px;
+  margin: 3rem auto;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: var(--radius);
+}
+
+.wishlist-form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.wishlist-form input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+}
+
+.wishlist-list {
+  padding-left: 1.25rem;
+}
+
+.wishlist-list li {
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- Table page ---------- */
+.table-section {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1.5rem 3rem;
+}
+
+.roster-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.roster-table th,
+.roster-table td {
+  border: 1px solid #ccc;
+  padding: 0.6rem 0.8rem;
+  text-align: center;
+}
+
+.roster-table thead th {
+  background: var(--coffee);
+  color: var(--cream);
+}
+
+.note-row {
+  text-align: left;
+  font-style: italic;
+  background: #f2ece0;
+}
+
+/* ---------- Form page ---------- */
+.form-section {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 0 1.5rem 3rem;
+}
+
+.signup-form .field {
+  margin-bottom: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.signup-form fieldset {
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+}
+
+.signup-form fieldset label {
+  display: block;
+  font-weight: normal;
+}
+
+.signup-form input[type="text"],
+.signup-form input[type="email"],
+.signup-form input[type="tel"],
+.signup-form select,
+.signup-form textarea {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.signup-form .form-actions {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--coffee);
+  color: var(--cream);
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 3rem;
+}
+
+.back-to-top {
+  margin-top: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--cream);
+  color: var(--cream);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.back-to-top:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- Keyframe animation ---------- */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Responsive layout ---------- */
+@media (max-width: 600px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

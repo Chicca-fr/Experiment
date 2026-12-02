@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luna Books &mdash; home</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="Luna Books logo" class="brand-logo">
+        <span>Luna Books</span>
+      </a>
+      <ul class="nav-links"> 
+        <li><a href="index.html">Home</a></li>
+        <li><a href="table.html">Staff &amp; Hours</a></li>
+        <li><a href="form.html">Join &amp; Contact</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="images/hero.svg" alt="Illustration of a cosy bookstore interior with reading nook" class="hero-img">
+      <div class="hero-text">
+        <h1>Luna Books</h1>
+        <p>A small independent bookstore &amp; reading nook, open every day for people who love a good story and a quiet corner.</p>
+        <a href="form.html" class="btn">Join our reading club</a>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2 id="about-heading">About Luna Books</h2>
+      <p>Luna Books opened in 2019 as a two-shelf pop-up stand at the campus market. Today it is a full store with
+        <strong>over 3,000 titles</strong>, a small café corner and a reading nook where students and neighbours
+        drop in between classes or after work.</p>
+      <p>We believe a bookstore should feel like a <em>pause button</em> for a busy day &mdash; that is why every
+        chair by the window is first-come, first-served and the coffee is always on.</p>
+    </section>
+
+    <section class="featured" aria-labelledby="featured-heading">
+      <h2 id="featured-heading">This Month&rsquo;s Picks</h2>
+      <ul class="book-grid">
+        <li class="book-card">
+          <img src="images/book1.svg" alt="Cover of The Quiet Harbour">
+          <h3>The Quiet Harbour</h3>
+          <p>A slow, atmospheric novel about a fishing town and the people who stay.</p>
+        </li>
+        <li class="book-card">
+          <img src="images/book2.svg" alt="Cover of Field Notes on Starlight">
+          <h3>Field Notes on Starlight</h3>
+          <p>Essays on astronomy written for readers who never took a physics class.</p>
+        </li>
+        <li class="book-card">
+          <img src="images/book3.svg" alt="Cover of The Last Cartographer">
+          <h3>The Last Cartographer</h3>
+          <p>A fantasy adventure about the final mapmaker of a world that keeps changing shape.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wishlist" aria-labelledby="wishlist-heading">
+      <h2 id="wishlist-heading">My Reading Wishlist</h2>
+      <p>Add a title you want to read next &mdash; this list is kept only in this page while it stays open.</p>
+      <form id="wishlist-form" class="wishlist-form">
+        <label for="wishlist-input">Book title</label>
+        <input type="text" id="wishlist-input" name="wishlist-input" placeholder="e.g. Letters from the Orchard" required>
+        <button type="submit" class="btn btn-small">Add</button>
+      </form>
+      <ul id="wishlist-list" class="wishlist-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Luna Books. All rights reserved.</p>
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">&uarr; Top</button>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

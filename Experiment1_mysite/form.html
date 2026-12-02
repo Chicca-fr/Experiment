@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luna Books &mdash; join &amp; contact</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="Luna Books logo" class="brand-logo">
+        <span>Luna Books</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="table.html">Staff &amp; Hours</a></li>
+        <li><a href="form.html">Join &amp; Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h1>Join the Reading Club</h1>
+      <p>Tell us a little about yourself and we will send you the monthly reading list.</p>
+
+      <form action="https://example.com/subscribe" method="post" class="signup-form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" required maxlength="60" placeholder="Jordan Lee">
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" required placeholder="jordan@example.com">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" pattern="[0-9+\-\s]{7,15}" placeholder="+86 138 0000 0000">
+        </div>
+
+        <fieldset class="field">
+          <legend>How did you hear about us?</legend>
+          <label><input type="radio" name="source" value="friend" checked> A friend</label>
+          <label><input type="radio" name="source" value="social"> Social media</label>
+          <label><input type="radio" name="source" value="walkby"> Walked past the shop</label>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Genres you enjoy</legend>
+          <label><input type="checkbox" name="genre" value="fiction"> Fiction</label>
+          <label><input type="checkbox" name="genre" value="nonfiction"> Non-fiction</label>
+          <label><input type="checkbox" name="genre" value="poetry"> Poetry</label>
+          <label><input type="checkbox" name="genre" value="scifi"> Science fiction</label>
+        </fieldset>
+
+        <div class="field">
+          <label for="frequency">Preferred newsletter frequency</label>
+          <select id="frequency" name="frequency">
+            <option value="weekly">Weekly</option>
+            <option value="monthly" selected>Monthly</option>
+            <option value="rarely">Only big announcements</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Anything else you&rsquo;d like us to know?</label>
+          <textarea id="message" name="message" rows="4" maxlength="300" placeholder="Optional message"></textarea>
+        </div>
+
+        <div class="field form-actions">
+          <button type="submit" class="btn">Submit</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Luna Books. All rights reserved.</p>
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">&uarr; Top</button>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

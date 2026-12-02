@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luna Books &mdash; staff &amp; hours</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="Luna Books logo" class="brand-logo">
+        <span>Luna Books</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="table.html">Staff &amp; Hours</a></li>
+        <li><a href="form.html">Join &amp; Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="table-section">
+      <h1>Staff Roster &amp; Opening Hours</h1>
+      <p>Our shifts are split across the week. Weekend mornings are covered by the whole team together.</p>
+
+      <table class="roster-table">
+        <caption>Weekly staff roster for Luna Books, Monday to Sunday</caption>
+        <thead>
+          <tr>
+            <th scope="col">Shift</th>
+            <th scope="col">Mon&ndash;Fri</th>
+            <th scope="col">Saturday</th>
+            <th scope="col">Sunday</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Morning<br>(9:00&ndash;13:00)</th>
+            <td>Mei</td>
+            <td rowspan="2">Whole team<br>(stock day)</td>
+            <td>Closed until 11:00</td>
+          </tr>
+          <tr>
+            <th scope="row">Afternoon<br>(13:00&ndash;17:00)</th>
+            <td>Carlos</td>
+            <td>Aiko</td>
+          </tr>
+          <tr>
+            <th scope="row">Evening<br>(17:00&ndash;21:00)</th>
+            <td>Priya</td>
+            <td>Priya</td>
+            <td>Closed</td>
+          </tr>
+          <tr>
+            <td colspan="4" class="note-row">Public holidays: hours follow the Sunday schedule regardless of the day of week.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Luna Books. All rights reserved.</p>
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">&uarr; Top</button>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

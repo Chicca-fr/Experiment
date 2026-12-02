@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Trailhead Hikes API",
+    "description": "One request per row of CONTRACT.md, plus the error cases used in the report.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" }
+  ],
+  "item": [
+    {
+      "name": "List hikes",
+      "request": { "method": "GET", "url": "{{baseUrl}}/hikes" },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "exec": [
+            "pm.test('status is 200', () => pm.response.to.have.status(200));",
+            "pm.test('body has hikes array', () => pm.expect(pm.response.json()).to.have.property('hikes'));"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "List hikes filtered by difficulty",
+      "request": { "method": "GET", "url": "{{baseUrl}}/hikes?difficulty=Easy" }
+    },
+    {
+      "name": "List hikes - invalid difficulty (400)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/hikes?difficulty=Nope" },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["pm.test('status is 400', () => pm.response.to.have.status(400));"] }
+      }]
+    },
+    {
+      "name": "Read one hike",
+      "request": { "method": "GET", "url": "{{baseUrl}}/hikes/1" }
+    },
+    {
+      "name": "Read one hike - not found (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/hikes/999" },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["pm.test('status is 404', () => pm.response.to.have.status(404));"] }
+      }]
+    },
+    {
+      "name": "Create hike",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/hikes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Cedar Hollow Trail\",\n  \"date\": \"2027-01-10\",\n  \"distanceKm\": 8,\n  \"difficulty\": \"Easy\",\n  \"description\": \"A gentle forest walk.\"\n}"
+        }
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "exec": [
+            "pm.test('status is 201', () => pm.response.to.have.status(201));",
+            "pm.test('response has new id', () => pm.expect(pm.response.json().hike).to.have.property('id'));"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Create hike - missing field (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/hikes",
+        "body": { "mode": "raw", "raw": "{\n  \"date\": \"2027-01-10\",\n  \"distanceKm\": 8,\n  \"difficulty\": \"Easy\"\n}" }
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["pm.test('status is 400', () => pm.response.to.have.status(400));"] }
+      }]
+    },
+    {
+      "name": "Update hike",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/hikes/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Riverside Ridge Loop\",\n  \"date\": \"2026-12-05\",\n  \"distanceKm\": 6,\n  \"difficulty\": \"Easy\",\n  \"description\": \"Updated description.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Update hike - not found (404)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/hikes/999",
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"X\",\n  \"date\": \"2027-01-10\",\n  \"distanceKm\": 9,\n  \"difficulty\": \"Moderate\"\n}" }
+      }
+    },
+    {
+      "name": "Delete hike",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/hikes/4" },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["pm.test('status is 204', () => pm.response.to.have.status(204));"] }
+      }]
+    },
+    {
+      "name": "Delete hike - not found (404)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/hikes/999" }
+    }
+  ]
+}
