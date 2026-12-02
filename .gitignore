@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# build output
+dist/
+dist-ssr/
+*.local
+
+# database files (the schema is committed, the data is not)
+Experiment3_myserver/data/*.db
+Experiment4_todo-app/server/data/*.db
+*.db-journal
+
+# environment
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+npm-debug.log*
+
+# local assistant workspace data
+.workbuddy-ai/

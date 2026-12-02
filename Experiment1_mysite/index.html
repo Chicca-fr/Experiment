@@ -1,84 +1,202 @@
 <!DOCTYPE html>
+<!-- Experiment 1 - Step 2: the DOCTYPE is always the very first line. It tells the browser to
+     use standards mode instead of the old quirks mode. -->
 <html lang="en">
 <head>
+  <!-- Character encoding first, so that the bytes below are decoded correctly. -->
   <meta charset="utf-8">
+  <!-- The viewport tag is what makes the media query in Step 8 work on a phone. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luna Books &mdash; home</title>
+  <meta name="description" content="Trailhead Hiking Club - a student hiking club that walks every Saturday.">
+  <title>Trailhead Hiking Club &mdash; home</title>
+
+  <!-- Step 6, attachment 1 of 3: an external style sheet, linked from every page.
+       This is the normal way to attach CSS: one file, many pages, cached by the browser. -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <!-- ============================ HEADER + NAV ============================
+       <header> and <nav> are semantic containers (Step 3.5): they say what the
+       block *is*, not how it looks. The navigation bar is a flexbox (Step 8.2). -->
   <header class="site-header">
-    <nav class="navbar">
-      <a href="index.html" class="brand">
-        <img src="images/logo.svg" alt="Luna Books logo" class="brand-logo">
-        <span>Luna Books</span>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <!-- Every image carries a real alt text (Step 4.2). -->
+        <img src="images/logo.svg" alt="Trailhead Hiking Club logo" width="44" height="44" class="brand-logo">
+        <span class="brand-text">Trailhead<small>Hiking Club</small></span>
       </a>
-      <ul class="nav-links"> 
-        <li><a href="index.html">Home</a></li>
-        <li><a href="table.html">Staff &amp; Hours</a></li>
-        <li><a href="form.html">Join &amp; Contact</a></li>
-        <li><a href="#about">About</a></li>
-      </ul>
-    </nav>
+
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link is-current" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="table.html">Schedule &amp; Fees</a></li>
+          <li><a class="nav-link" href="form.html">Join the Club</a></li>
+          <!-- An internal link to an id on this same page (Step 11.2). -->
+          <li><a class="nav-link" href="#trail-log">Trail Log</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <img src="images/hero.svg" alt="Illustration of a cosy bookstore interior with reading nook" class="hero-img">
+  <!-- <main> holds the one main topic of the page, once per page. -->
+  <main class="layout">
+    <!-- ---------------------------- HERO ---------------------------- -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img src="images/hero.svg" alt="Illustration of three green mountain ridges with a low sun"
+             width="800" height="450" class="hero-img">
+      </div>
       <div class="hero-text">
-        <h1>Luna Books</h1>
-        <p>A small independent bookstore &amp; reading nook, open every day for people who love a good story and a quiet corner.</p>
-        <a href="form.html" class="btn">Join our reading club</a>
+        <p class="eyebrow">Every Saturday &middot; 08:00 &middot; North Gate</p>
+        <h1 id="hero-title">Walk further than you did last week</h1>
+        <p class="lede">
+          Trailhead is a student hiking club. We walk one route every Saturday, from an easy
+          two-hour loop to a full-day ridge climb, and we never leave anyone behind.
+        </p>
+        <p class="hero-actions">
+          <a class="btn btn-primary" href="form.html">Join the club</a>
+          <a class="btn btn-ghost" href="table.html">See this season</a>
+        </p>
       </div>
     </section>
 
-    <section id="about" class="about">
-      <h2 id="about-heading">About Luna Books</h2>
-      <p>Luna Books opened in 2019 as a two-shelf pop-up stand at the campus market. Today it is a full store with
-        <strong>over 3,000 titles</strong>, a small café corner and a reading nook where students and neighbours
-        drop in between classes or after work.</p>
-      <p>We believe a bookstore should feel like a <em>pause button</em> for a busy day &mdash; that is why every
-        chair by the window is first-come, first-served and the coffee is always on.</p>
-    </section>
+    <!-- ------------------------- ABOUT + ASIDE -------------------------
+         The about text is an <article>: it stands on its own and would still make
+         sense if it were republished somewhere else. The stat card beside it is an
+         <aside>: related, but not part of the main flow. -->
+    <div class="content-column">
+      <section id="about" class="about" aria-labelledby="about-title">
+        <h2 id="about-title">Who we are</h2>
 
-    <section class="featured" aria-labelledby="featured-heading">
-      <h2 id="featured-heading">This Month&rsquo;s Picks</h2>
-      <ul class="book-grid">
-        <li class="book-card">
-          <img src="images/book1.svg" alt="Cover of The Quiet Harbour">
-          <h3>The Quiet Harbour</h3>
-          <p>A slow, atmospheric novel about a fishing town and the people who stay.</p>
-        </li>
-        <li class="book-card">
-          <img src="images/book2.svg" alt="Cover of Field Notes on Starlight">
-          <h3>Field Notes on Starlight</h3>
-          <p>Essays on astronomy written for readers who never took a physics class.</p>
-        </li>
-        <li class="book-card">
-          <img src="images/book3.svg" alt="Cover of The Last Cartographer">
-          <h3>The Last Cartographer</h3>
-          <p>A fantasy adventure about the final mapmaker of a world that keeps changing shape.</p>
-        </li>
-      </ul>
-    </section>
+        <article class="about-body">
+          <p>
+            The club started in 2016 with four friends and one paper map. Today we are
+            <strong>about 120 members</strong>, mostly undergraduates, and we still keep the
+            same rule: the slowest walker sets the pace.
+          </p>
+          <p>
+            Routes are chosen by the committee a month in advance and published on the
+            <a href="table.html">schedule page</a>. Each route is graded
+            <em>Easy</em>, <em>Moderate</em> or <em>Challenging</em>, and the grade is a
+            promise about distance and climb, not about how fit you are.
+          </p>
+          <p>
+            We meet at the <abbr title="North Gate of the main campus">NG</abbr> at 08:00 and
+            are usually back before 17:00. Bring water, a rain jacket and something to share
+            for lunch. <cite>Trailhead Field Notes</cite> is our annual photo booklet, put
+            together by members at the end of each season.
+          </p>
+          <p>
+            Our pages are written in plain HTML. A section of this page, for example, is
+            marked up with <code>&lt;section&gt;</code> and <code>&lt;article&gt;</code>, and
+            the character escapes <code>&amp;lt;</code> and <code>&amp;gt;</code> are what
+            let us print those angle brackets at all.
+          </p>
+        </article>
 
-    <section class="wishlist" aria-labelledby="wishlist-heading">
-      <h2 id="wishlist-heading">My Reading Wishlist</h2>
-      <p>Add a title you want to read next &mdash; this list is kept only in this page while it stays open.</p>
-      <form id="wishlist-form" class="wishlist-form">
-        <label for="wishlist-input">Book title</label>
-        <input type="text" id="wishlist-input" name="wishlist-input" placeholder="e.g. Letters from the Orchard" required>
-        <button type="submit" class="btn btn-small">Add</button>
-      </form>
-      <ul id="wishlist-list" class="wishlist-list"></ul>
+        <aside class="stat-card">
+          <!-- Step 8.1: the badge is positioned absolutely against this relatively
+               positioned card. The card is the containing block, so the badge moves with it. -->
+          <span class="badge">Est.&nbsp;2016</span>
+          <h3>By the numbers</h3>
+          <ul class="stat-list">
+            <li><strong>120</strong> members</li>
+            <li><strong>38</strong> routes walked last season</li>
+            <li><strong>3</strong> difficulty grades</li>
+          </ul>
+          <p class="stat-note">Last updated <time datetime="2026-09-14">14 September 2026</time>.</p>
+        </aside>
+      </section>
+
+      <!-- ---------------------------- HIKES ---------------------------- -->
+      <section id="hikes" class="hikes" aria-labelledby="hikes-title">
+        <h2 id="hikes-title">Next three walks</h2>
+        <ul class="hike-list">
+          <li class="hike-card">
+            <h3>Lake Loop</h3>
+            <p class="hike-meta">
+              <time datetime="2026-12-05">Sat 5 Dec</time> &middot; 8&nbsp;km &middot;
+              <span class="tag tag-easy">Easy</span>
+            </p>
+            <p>Flat path around the reservoir, two benches, one very good view.</p>
+          </li>
+          <li class="hike-card">
+            <h3>Sunset Ridge</h3>
+            <p class="hike-meta">
+              <time datetime="2026-12-12">Sat 12 Dec</time> &middot; 14&nbsp;km &middot;
+              <span class="tag tag-moderate">Moderate</span>
+            </p>
+            <p>A steady climb to the west ridge, back down through the pine belt.</p>
+          </li>
+          <li class="hike-card">
+            <h3>Forest Traverse</h3>
+            <p class="hike-meta">
+              <time datetime="2026-12-19">Sat 19 Dec</time> &middot; 21&nbsp;km &middot;
+              <span class="tag tag-hard">Challenging</span>
+            </p>
+            <p>Full day under the canopy. Head torch required for the last hour.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- -------------------------- TRAIL LOG --------------------------
+           Step 10.3: this list is not written in the HTML at all. It is built by
+           js/main.js from an array of objects, and a button adds one more entry. -->
+      <section id="trail-log" class="trail-log" aria-labelledby="log-title">
+        <h2 id="log-title">Trail log</h2>
+        <p class="section-note">
+          The entries below are generated by JavaScript from an array of objects, so the
+          page still works if the array is empty.
+        </p>
+        <ol class="log-list" id="log-list">
+          <!-- filled by js/main.js -->
+        </ol>
+        <button class="btn btn-primary" type="button" id="add-log-entry">
+          Add a walk I did
+        </button>
+        <p class="form-hint" id="log-status" role="status"></p>
+      </section>
+    </div>
+
+    <!-- --------------------------- GALLERY ---------------------------
+         A <figure> with a <figcaption> is the correct pairing for an image and its
+         caption. Three different illustrations so the grid does not look repetitive. -->
+    <section class="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">From the last season</h2>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <img src="images/trail-lake.svg" alt="Illustration of a lake between two green ridges"
+               width="400" height="260" loading="lazy">
+          <figcaption>Lake Loop, first frost</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="images/trail-ridge.svg" alt="Illustration of a sunset behind dark ridge lines"
+               width="400" height="260" loading="lazy">
+          <figcaption>Sunset Ridge, October</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="images/trail-forest.svg" alt="Illustration of a dense row of pine trees"
+               width="400" height="260" loading="lazy">
+          <figcaption>Forest Traverse, last light</figcaption>
+        </figure>
+      </div>
     </section>
   </main>
 
+  <!-- ============================== FOOTER ============================== -->
   <footer class="site-footer">
-    <p>&copy; 2026 Luna Books. All rights reserved.</p>
-    <button id="back-to-top" class="back-to-top" aria-label="Back to top">&uarr; Top</button>
+    <div class="footer-inner">
+      <p>&copy; 2026 Trailhead Hiking Club. Written by members, for members.</p>
+      <p class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="table.html">Schedule</a>
+        <a href="form.html">Join</a>
+      </p>
+    </div>
   </footer>
 
+  <!-- Step 10.1: defer means the script is downloaded in parallel with the HTML but only
+       executed after the document has been parsed, so every element it looks for exists. -->
   <script src="js/main.js" defer></script>
 </body>
 </html>

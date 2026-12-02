@@ -3,85 +3,168 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luna Books &mdash; join &amp; contact</title>
+  <meta name="description" content="Join the Trailhead Hiking Club - membership form.">
+  <title>Trailhead Hiking Club &mdash; join the club</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="site-header">
-    <nav class="navbar">
-      <a href="index.html" class="brand">
-        <img src="images/logo.svg" alt="Luna Books logo" class="brand-logo">
-        <span>Luna Books</span>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="Trailhead Hiking Club logo" width="44" height="44" class="brand-logo">
+        <span class="brand-text">Trailhead<small>Hiking Club</small></span>
       </a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="table.html">Staff &amp; Hours</a></li>
-        <li><a href="form.html">Join &amp; Contact</a></li>
-      </ul>
-    </nav>
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="table.html">Schedule &amp; Fees</a></li>
+          <li><a class="nav-link is-current" href="form.html">Join the Club</a></li>
+          <li><a class="nav-link" href="index.html#trail-log">Trail Log</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="form-section">
-      <h1>Join the Reading Club</h1>
-      <p>Tell us a little about yourself and we will send you the monthly reading list.</p>
+  <main class="layout layout-single">
+    <section class="page-intro" aria-labelledby="join-title">
+      <p class="eyebrow">Membership</p>
+      <h1 id="join-title">Join the club</h1>
+      <p class="lede">
+        Membership is free for students. Fill in the form and the secretary will confirm your
+        place on the next walk within two days.
+      </p>
+    </section>
 
-      <form action="https://example.com/subscribe" method="post" class="signup-form" novalidate>
+    <section class="form-card" aria-labelledby="form-title">
+      <h2 id="form-title">Membership form</h2>
+
+      <!-- Step 5.4: method="post", because this form changes something on the server --
+           it creates a member record. A search or a filter would be method="get", because
+           it only reads data and the result can be bookmarked and shared as a URL. -->
+      <!-- No novalidate attribute here on purpose: the browser's own validation messages
+           are part of what this experiment asks you to observe (Step 5.6). -->
+      <form class="join-form" action="#" method="post">
+        <!-- Each control has its own <label> with for="..." matching the control's id,
+             so that clicking the label focuses the control. This is an accessibility
+             requirement, not decoration (Step 5.5). -->
         <div class="field">
-          <label for="name">Full name</label>
-          <input type="text" id="name" name="name" required maxlength="60" placeholder="Jordan Lee">
+          <label for="full-name">Full name</label>
+          <input type="text" id="full-name" name="fullName"
+                 placeholder="As it appears on your student card"
+                 required maxlength="60" autocomplete="name">
+          <p class="form-hint">Required. Up to 60 characters.</p>
         </div>
 
         <div class="field">
           <label for="email">Email address</label>
-          <input type="email" id="email" name="email" required placeholder="jordan@example.com">
+          <!-- type="email" makes the browser validate the shape of the address. -->
+          <input type="email" id="email" name="email"
+                 placeholder="you@example.edu" required maxlength="80" autocomplete="email">
         </div>
 
         <div class="field">
-          <label for="phone">Phone number</label>
-          <input type="tel" id="phone" name="phone" pattern="[0-9+\-\s]{7,15}" placeholder="+86 138 0000 0000">
+          <label for="phone">Mobile number</label>
+          <!-- type="tel" does not validate the digits, but it opens the numeric keypad
+               on a phone; pattern adds a light check. -->
+          <input type="tel" id="phone" name="phone"
+                 placeholder="138 0000 0000" pattern="[0-9 +()-]{7,20}" maxlength="20"
+                 autocomplete="tel">
+          <p class="form-hint">Optional. Used only for the day of a walk.</p>
         </div>
 
         <fieldset class="field">
-          <legend>How did you hear about us?</legend>
-          <label><input type="radio" name="source" value="friend" checked> A friend</label>
-          <label><input type="radio" name="source" value="social"> Social media</label>
-          <label><input type="radio" name="source" value="walkby"> Walked past the shop</label>
+          <legend>Which grade will you start with?</legend>
+          <!-- Radio buttons share one name, so only one can be chosen. -->
+          <div class="choice-row">
+            <input type="radio" id="grade-easy" name="grade" value="easy" checked>
+            <label for="grade-easy">Easy</label>
+
+            <input type="radio" id="grade-moderate" name="grade" value="moderate">
+            <label for="grade-moderate">Moderate</label>
+
+            <input type="radio" id="grade-hard" name="grade" value="hard">
+            <label for="grade-hard">Challenging</label>
+          </div>
         </fieldset>
 
         <fieldset class="field">
-          <legend>Genres you enjoy</legend>
-          <label><input type="checkbox" name="genre" value="fiction"> Fiction</label>
-          <label><input type="checkbox" name="genre" value="nonfiction"> Non-fiction</label>
-          <label><input type="checkbox" name="genre" value="poetry"> Poetry</label>
-          <label><input type="checkbox" name="genre" value="scifi"> Science fiction</label>
+          <legend>What can you bring?</legend>
+          <!-- Checkboxes share a name only by convention: any number can be ticked. -->
+          <div class="choice-row">
+            <input type="checkbox" id="kit-water" name="kit" value="water" checked>
+            <label for="kit-water">Water bottle</label>
+
+            <input type="checkbox" id="kit-firstaid" name="kit" value="firstaid">
+            <label for="kit-firstaid">First-aid kit</label>
+
+            <input type="checkbox" id="kit-map" name="kit" value="map">
+            <label for="kit-map">Paper map</label>
+
+            <input type="checkbox" id="kit-camera" name="kit" value="camera">
+            <label for="kit-camera">Camera</label>
+          </div>
         </fieldset>
 
         <div class="field">
-          <label for="frequency">Preferred newsletter frequency</label>
-          <select id="frequency" name="frequency">
-            <option value="weekly">Weekly</option>
-            <option value="monthly" selected>Monthly</option>
-            <option value="rarely">Only big announcements</option>
+          <label for="experience">Years of walking experience</label>
+          <!-- A <select> with several <option> elements. The value is what is sent. -->
+          <select id="experience" name="experience" required>
+            <option value="">Please choose&hellip;</option>
+            <option value="0">This is my first season</option>
+            <option value="1">1&ndash;2 years</option>
+            <option value="3">3&ndash;5 years</option>
+            <option value="6">More than 5 years</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="message">Anything else you&rsquo;d like us to know?</label>
-          <textarea id="message" name="message" rows="4" maxlength="300" placeholder="Optional message"></textarea>
+          <label for="notes">Anything we should know?</label>
+          <textarea id="notes" name="notes" rows="4" maxlength="400"
+                    placeholder="Injuries, allergies, or a walk you would like us to run"></textarea>
+          <p class="form-hint">Optional, up to 400 characters.</p>
         </div>
 
-        <div class="field form-actions">
-          <button type="submit" class="btn">Submit</button>
-          <button type="reset" class="btn btn-secondary">Reset</button>
+        <div class="field">
+          <label for="emergency">Emergency contact</label>
+          <input type="text" id="emergency" name="emergency" maxlength="80" required
+                 placeholder="Name and phone number">
+        </div>
+
+        <!-- Step 6, attachment 3 of 3: the inline style attribute. It is appropriate only
+             for a one-off, generated value that no style sheet can know about -- here it
+             stands in for a value a server would print into the page. Anything reused
+             belongs in styles.css. -->
+        <p class="form-hint" style="border-left: 3px solid #d97742; padding-left: 0.6rem;">
+          This note is styled with an inline <code>style</code> attribute, used here once to
+          demonstrate the third way of attaching CSS.
+        </p>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Send my application</button>
+          <button class="btn btn-ghost" type="reset">Clear the form</button>
         </div>
       </form>
     </section>
+
+    <aside class="callout">
+      <h2>Before you send it</h2>
+      <ul class="plain-list">
+        <li>Membership is free; guests pay the fee shown on the <a href="table.html">schedule</a>.</li>
+        <li>You must be able to walk 8&nbsp;km with a small pack to join the Easy grade.</li>
+        <li>We never share your contact details outside the committee.</li>
+      </ul>
+    </aside>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Luna Books. All rights reserved.</p>
-    <button id="back-to-top" class="back-to-top" aria-label="Back to top">&uarr; Top</button>
+    <div class="footer-inner">
+      <p>&copy; 2026 Trailhead Hiking Club. Written by members, for members.</p>
+      <p class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="table.html">Schedule</a>
+        <a href="form.html">Join</a>
+      </p>
+    </div>
   </footer>
 
   <script src="js/main.js" defer></script>

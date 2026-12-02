@@ -3,68 +3,188 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luna Books &mdash; staff &amp; hours</title>
+  <meta name="description" content="Trailhead Hiking Club season schedule, distances and fees.">
+  <title>Trailhead Hiking Club &mdash; schedule &amp; fees</title>
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Step 6, attachment 2 of 3: an embedded <style> element. It is appropriate when the
+       rules belong to this one page only -- they must not leak into index.html or form.html.
+       The season band and the fee table are used nowhere else, so they live here. -->
+  <style>
+    .season-band {
+      background-color: hsl(140, 22%, 92%);
+      color: #2f5137;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .fee-table tbody tr:nth-child(odd) {
+      background-color: rgba(60, 99, 73, 0.04);
+    }
+
+    .fee-note {
+      font-size: 0.85rem;
+      color: rgb(92, 102, 94);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
-    <nav class="navbar">
-      <a href="index.html" class="brand">
-        <img src="images/logo.svg" alt="Luna Books logo" class="brand-logo">
-        <span>Luna Books</span>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="Trailhead Hiking Club logo" width="44" height="44" class="brand-logo">
+        <span class="brand-text">Trailhead<small>Hiking Club</small></span>
       </a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="table.html">Staff &amp; Hours</a></li>
-        <li><a href="form.html">Join &amp; Contact</a></li>
-      </ul>
-    </nav>
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link is-current" href="table.html">Schedule &amp; Fees</a></li>
+          <li><a class="nav-link" href="form.html">Join the Club</a></li>
+          <li><a class="nav-link" href="index.html#trail-log">Trail Log</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="table-section">
-      <h1>Staff Roster &amp; Opening Hours</h1>
-      <p>Our shifts are split across the week. Weekend mornings are covered by the whole team together.</p>
+  <main class="layout layout-single">
+    <section class="page-intro" aria-labelledby="schedule-title">
+      <p class="eyebrow">Season 2026&ndash;2027</p>
+      <h1 id="schedule-title">Schedule &amp; fees</h1>
+      <p class="lede">
+        Every walk leaves from the North Gate at 08:00 sharp. Members walk free; guests pay
+        the guest fee on the day. The table is built with
+        <code>colspan</code> and <code>rowspan</code>, so the two header rows line up with
+        the six columns underneath them.
+      </p>
+    </section>
 
-      <table class="roster-table">
-        <caption>Weekly staff roster for Luna Books, Monday to Sunday</caption>
+    <!-- ------------------------------- TABLE -------------------------------
+         Step 5.1-5.2. Structure, top to bottom:
+           <caption>  what the table is
+           <thead>    two header rows: the first one spans two rows on the left and
+                      two columns for the distance and fee groups
+           <tbody>    one band row per season (colspan=6) plus the walks
+           <tfoot>    a single note stretched across every column
+         Reading a table like this is easier if the grid is drawn on paper first. -->
+    <section class="table-wrap" aria-labelledby="table-caption">
+      <table class="fee-table">
+        <caption id="table-caption">
+          Walks in the 2026&ndash;2027 season, with distance, climb and fee in CNY.
+        </caption>
+
         <thead>
           <tr>
-            <th scope="col">Shift</th>
-            <th scope="col">Mon&ndash;Fri</th>
-            <th scope="col">Saturday</th>
-            <th scope="col">Sunday</th>
+            <!-- rowspan="2": this header cell covers both header rows. -->
+            <th scope="col" rowspan="2">Route</th>
+            <th scope="col" rowspan="2">Date</th>
+            <!-- colspan="2": one heading over the two distance columns. -->
+            <th scope="colgroup" colspan="2">Distance</th>
+            <!-- colspan="2": one heading over the two fee columns. -->
+            <th scope="colgroup" colspan="2">Fee (CNY)</th>
+          </tr>
+          <tr>
+            <th scope="col">km</th>
+            <th scope="col">climb (m)</th>
+            <th scope="col">member</th>
+            <th scope="col">guest</th>
           </tr>
         </thead>
+
         <tbody>
+          <!-- colspan="6": a band that stretches across the whole table. -->
           <tr>
-            <th scope="row">Morning<br>(9:00&ndash;13:00)</th>
-            <td>Mei</td>
-            <td rowspan="2">Whole team<br>(stock day)</td>
-            <td>Closed until 11:00</td>
+            <th class="season-band" colspan="6" scope="colgroup">Autumn &mdash; September to November</th>
           </tr>
           <tr>
-            <th scope="row">Afternoon<br>(13:00&ndash;17:00)</th>
-            <td>Carlos</td>
-            <td>Aiko</td>
+            <th scope="row">Lake Loop</th>
+            <td><time datetime="2026-09-19">Sat 19 Sep</time></td>
+            <td>8</td>
+            <td>120</td>
+            <td>0</td>
+            <td>20</td>
           </tr>
           <tr>
-            <th scope="row">Evening<br>(17:00&ndash;21:00)</th>
-            <td>Priya</td>
-            <td>Priya</td>
-            <td>Closed</td>
+            <th scope="row">Sunset Ridge</th>
+            <td><time datetime="2026-10-10">Sat 10 Oct</time></td>
+            <td>14</td>
+            <td>540</td>
+            <td>0</td>
+            <td>20</td>
           </tr>
           <tr>
-            <td colspan="4" class="note-row">Public holidays: hours follow the Sunday schedule regardless of the day of week.</td>
+            <th scope="row">Forest Traverse</th>
+            <td><time datetime="2026-11-07">Sat 7 Nov</time></td>
+            <td>21</td>
+            <td>760</td>
+            <td>0</td>
+            <td>30</td>
+          </tr>
+
+          <tr>
+            <th class="season-band" colspan="6" scope="colgroup">Winter &mdash; December to February</th>
+          </tr>
+          <tr>
+            <th scope="row">Frost Valley</th>
+            <td><time datetime="2026-12-05">Sat 5 Dec</time></td>
+            <td>10</td>
+            <td>240</td>
+            <td>0</td>
+            <td>20</td>
+          </tr>
+          <tr>
+            <th scope="row">Ridge Traverse</th>
+            <td><time datetime="2027-01-16">Sat 16 Jan</time></td>
+            <td>17</td>
+            <td>690</td>
+            <td>0</td>
+            <td>30</td>
+          </tr>
+          <tr>
+            <th scope="row">Snowline Walk</th>
+            <td><time datetime="2027-02-13">Sat 13 Feb</time></td>
+            <td>12</td>
+            <td>380</td>
+            <td>0</td>
+            <td>20</td>
           </tr>
         </tbody>
+
+        <tfoot>
+          <tr>
+            <!-- One cell across all six columns for the note. -->
+            <td class="fee-note" colspan="6">
+              All fees include club insurance and the map for the day. Guests pay in cash at
+              the gate; members pay nothing. &nbsp;
+            </td>
+          </tr>
+        </tfoot>
       </table>
     </section>
+
+    <aside class="callout">
+      <h2>How the grades work</h2>
+      <ul class="plain-list">
+        <li><span class="tag tag-easy">Easy</span> under 10&nbsp;km, under 300&nbsp;m of climb, back by 13:00.</li>
+        <li><span class="tag tag-moderate">Moderate</span> 10&ndash;16&nbsp;km, up to 600&nbsp;m, back by 16:00.</li>
+        <li><span class="tag tag-hard">Challenging</span> over 16&nbsp;km or over 600&nbsp;m, full day.</li>
+      </ul>
+      <p>
+        Ready to come along? <a href="form.html">Fill in the joining form</a> and we will add
+        you to the Saturday list.
+      </p>
+    </aside>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Luna Books. All rights reserved.</p>
-    <button id="back-to-top" class="back-to-top" aria-label="Back to top">&uarr; Top</button>
+    <div class="footer-inner">
+      <p>&copy; 2026 Trailhead Hiking Club. Written by members, for members.</p>
+      <p class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="table.html">Schedule</a>
+        <a href="form.html">Join</a>
+      </p>
+    </div>
   </footer>
 
   <script src="js/main.js" defer></script>

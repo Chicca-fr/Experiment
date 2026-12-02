@@ -1,0 +1,22 @@
+{
+  "name": "in3288-experiments",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IN3288 Web Front-End Design - the four experiments of the lab manual, as one workspace.",
+  "workspaces": [
+    "Experiment2_trailhead-app",
+    "Experiment3_myserver",
+    "Experiment4_todo-app/client",
+    "Experiment4_todo-app/server"
+  ],
+  "scripts": {
+    "exp1": "python3 -m http.server 5173 --directory Experiment1_mysite",
+    "exp2": "npm run dev --workspace exp2-app",
+    "exp2:build": "npm run build --workspace exp2-app",
+    "exp3": "npm start --workspace myserver",
+    "exp3:seed": "npm run seed --workspace myserver",
+    "exp4:server": "npm start --workspace exp4-server",
+    "exp4:client": "npm run dev --workspace exp4-client",
+    "exp4:build": "npm run build --workspace exp4-client"
+  }
+}
